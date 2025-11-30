@@ -1,0 +1,340 @@
+/* components/map-search/map-search.component.css */
+.map-search-container {
+    display: flex;
+    flex-direction: column;
+    height: 550px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+    transition: box-shadow 0.3s ease;
+}
+
+.map-search-container:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+:host-context(.dark) .map-search-container {
+    background: #1f2937;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.search-controls {
+    padding: 1.25rem;
+    background: linear-gradient(to bottom, #ffffff, #f9fafb);
+    border-bottom: 1px solid #e5e7eb;
+}
+
+:host-context(.dark) .search-controls {
+    background: linear-gradient(to bottom, #1f2937, #111827);
+    border-bottom-color: #374151;
+}
+
+.address-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+    .address-inputs {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 0.875rem;
+    letter-spacing: 0.025em;
+}
+
+:host-context(.dark) .input-label {
+    color: #f3f4f6;
+}
+
+.input-with-button {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.input-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+.input-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: #6b7280;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.625rem 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    background: white;
+    color: #111827;
+    font-weight: 500;
+}
+
+.search-input.has-icon {
+    padding-left: 2.25rem;
+}
+
+.search-input::placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    background: #ffffff;
+}
+
+.search-input:disabled {
+    background: #f3f4f6;
+    cursor: not-allowed;
+    opacity: 0.6;
+    border-color: #d1d5db;
+}
+
+:host-context(.dark) .search-input {
+    background: #374151;
+    border-color: #4b5563;
+    color: #f9fafb;
+}
+
+:host-context(.dark) .search-input::placeholder {
+    color: #6b7280;
+}
+
+:host-context(.dark) .search-input:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+    background: #374151;
+}
+
+:host-context(.dark) .search-input:disabled {
+    background: #1f2937;
+    border-color: #374151;
+}
+
+.search-button {
+    padding: 0.625rem 1rem;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3);
+    transform: translateY(-1px);
+}
+
+.search-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.search-button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.btn-clear {
+    padding: 0.5rem 1rem;
+    background: white;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+}
+
+.btn-clear:hover {
+    background: #f9fafb;
+    border-color: #d1d5db;
+    color: #374151;
+}
+
+:host-context(.dark) .btn-clear {
+    background: #374151;
+    color: #d1d5db;
+    border-color: #4b5563;
+}
+
+:host-context(.dark) .btn-clear:hover {
+    background: #4b5563;
+    border-color: #6b7280;
+    color: #f3f4f6;
+}
+
+.map-instructions {
+    padding: 0.75rem 1.25rem;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    color: #1e40af;
+    font-size: 0.813rem;
+    border-bottom: 1px solid #bfdbfe;
+    font-weight: 500;
+}
+
+:host-context(.dark) .map-instructions {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+    color: #bfdbfe;
+    border-bottom-color: #3b82f6;
+}
+
+.map-instructions p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.map {
+    flex: 1;
+    min-height: 400px;
+    background: #f3f4f6;
+    position: relative;
+}
+
+/* Leaflet performance optimizations */
+:host ::ng-deep .leaflet-container {
+    font-family: inherit;
+    border-radius: 0 0 12px 12px;
+}
+
+:host ::ng-deep .leaflet-tile-container {
+    will-change: transform;
+}
+
+:host ::ng-deep .custom-marker {
+    background: transparent;
+    border: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Enhanced marker styles */
+:host ::ng-deep .custom-marker>div {
+    animation: markerPop 0.3s ease-out;
+}
+
+@keyframes markerPop {
+    0% {
+        transform: scale(0);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Leaflet popup customization */
+:host ::ng-deep .leaflet-popup-content-wrapper {
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+    padding: 0.5rem;
+    background: white;
+}
+
+:host ::ng-deep .leaflet-popup-content {
+    margin: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+:host ::ng-deep .leaflet-popup-tip {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+:host ::ng-deep .leaflet-popup-close-button {
+    color: #6b7280 !important;
+    font-size: 18px !important;
+    padding: 4px 8px !important;
+}
+
+:host ::ng-deep .leaflet-popup-close-button:hover {
+    color: #374151 !important;
+}
+
+/* Control styling */
+:host ::ng-deep .leaflet-control-zoom {
+    border: none !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+}
+
+:host ::ng-deep .leaflet-control-zoom a {
+    border: none !important;
+    color: #374151 !important;
+    font-size: 18px !important;
+    width: 32px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    transition: all 0.2s ease !important;
+}
+
+:host ::ng-deep .leaflet-control-zoom a:hover {
+    background: #f3f4f6 !important;
+    color: #1f2937 !important;
+}
+
+:host ::ng-deep .leaflet-control-attribution {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(4px);
+    border-radius: 4px 0 0 0 !important;
+    font-size: 0.75rem !important;
+    padding: 2px 6px !important;
+}
+
+/* Disable map animations for better performance */
+:host ::ng-deep .leaflet-fade-anim .leaflet-tile {
+    will-change: opacity;
+}
+
+:host ::ng-deep .leaflet-zoom-anim .leaflet-zoom-animated {
+    will-change: transform;
+}

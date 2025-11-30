@@ -1,0 +1,8 @@
+com\example\review\dto\CreateReviewRequest.class
+com\example\review\service\ReviewServiceImpl.class
+com\example\review\controller\ReviewController.class
+com\example\review\DemoApplication.class
+com\example\review\repository\ReviewRepository.class
+com\example\review\service\ReviewService.class
+com\example\review\entities\Review$ReviewType.class
+com\example\review\entities\Review.class
